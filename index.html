@@ -236,13 +236,18 @@
   .wish .small { margin-top: .3rem; }
 
   /* A request: hold to promise */
-  .pledge { position: relative; overflow: hidden; display: block; width: 100%; max-width: 26rem; min-height: 3.25rem; margin-top: .9rem; border: 2px solid var(--ube); border-radius: 999px; background: var(--white); color: var(--ube); font-weight: 700; padding: .8rem 1.25rem; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+  .rules { margin: .7rem 0 .4rem 1.2rem; padding: 0; line-height: 1.5; text-align: left; }
+  .rules li { margin-bottom: .35rem; }
+  .promise { display: flex; align-items: center; gap: .8rem; width: 100%; max-width: 26rem; min-height: 3.25rem; margin: .9rem 0 0; padding: .4rem 1.1rem; border: 2px solid var(--ube); border-radius: 999px; background: var(--white); color: var(--ube-deep); font-weight: 700; cursor: pointer; }
+  .promise input { width: 1.7rem; height: 1.7rem; margin: 0; accent-color: var(--ube); flex: none; }
+  .promise:focus-within { outline: 3px solid var(--plum); outline-offset: 3px; }
+  .nav .btn.locked { opacity: .5; cursor: not-allowed; }
+  #promiseHint { margin-top: .5rem; min-height: 1.6em; }
   .pledge-fill { position: absolute; inset: 0; background: var(--mango); transform: scaleX(0); transform-origin: left; transition: transform .25s ease-out; }
   .pledge.holding .pledge-fill { transform: scaleX(1); transition: transform 1s linear; }
   .pledge.done .pledge-fill { transform: scaleX(1); transition: none; }
   .pledge.done { border-color: var(--mango); color: var(--ube-deep); cursor: default; }
   .pledge-text { position: relative; }
-  #pledgeHint { margin-top: .5rem; min-height: 1.6em; }
   .stamp { align-self: flex-start; margin-top: .75rem; font-family: var(--display); font-size: 2rem; line-height: 1.2; color: var(--dahon); border: 3px solid var(--dahon); border-radius: .6rem; padding: .2rem 1rem; rotate: -8deg; }
   #stamp.show { animation: stamp .45s cubic-bezier(.2,1.4,.4,1) both; }
   @keyframes stamp { from { opacity: 0; transform: scale(2.2); } to { opacity: 1; transform: none; } }
@@ -617,13 +622,14 @@
   <section class="page p-mist" id="pgRequest" data-title="A request" aria-label="A request">
     <div class="page-inner">
       <h2 class="title">A request for Avree's health</h2>
-      <p class="note" id="ruleNote"></p>
-      <button class="pledge" id="pledge" type="button" aria-pressed="false">
-        <span class="pledge-fill"></span>
-        <span class="pledge-text" id="pledgeText">Press and hold to promise</span>
-      </button>
-      <p class="small" id="pledgeHint" aria-live="polite">Hold the button to promise you won't kiss Avree.</p>
-      <p class="stamp" id="stamp" hidden>Promised!</p>
+      <p class="note">Avree is still very small, and her body is still growing strong. Please help us keep her well.</p>
+      <ul class="rules">
+        <li>Please stay home if you have a fever, cough or colds.</li>
+        <li>Please wash or sanitize your hands before you hold Avree.</li>
+        <li>Please, no kisses on the baby. Smiles, waves and hellos are very welcome.</li>
+      </ul>
+      <label class="promise" for="promiseChk"><input type="checkbox" id="promiseChk" aria-describedby="promiseHint"><span>I promise</span></label>
+      <p class="small" id="promiseHint" aria-live="polite">Please tick the box to go to the next page.</p>
     </div>
   </section>
 
@@ -762,7 +768,6 @@ const CONFIG = {
     { title: "Monetary", text: "A monetary gift will go toward Avree's savings and future. You may give it in person or send it online.",
       detail: "Scan with your banking app", qr: "images/gift-qr.png" }
   ],
-  ruleNote: "Avree is still very small, and her immune system is still growing. Please do not kiss her. Smiles, waves, and hellos are very welcome. If you have a cough or cold, we kindly ask that you keep a little distance. Thank you for loving her gently.",
   rsvpNote: "Please reply by December 1, 2026 so we can prepare enough food and seats.",
   // Your mobile number in international format, digits only. Example: 639171234567. Leave empty to hide "Send by text".
   rsvpPhone: "",
@@ -809,7 +814,6 @@ $("#sdDate").textContent = part({ month: "long", day: "numeric" });
 $("#sdYear").textContent = part({ year: "numeric" });
 $("#sdTime").textContent = `The celebration is from ${CONFIG.events[0].time}`;
 lines($("#giftIntro"), CONFIG.giftIntro);
-lines($("#ruleNote"), CONFIG.ruleNote, ["Please do not kiss her."]);
 lines($("#rsvpNote"), CONFIG.rsvpNote, ["December 1, 2026"]);
 $("#hosts").textContent = CONFIG.hosts;
 if (!CONFIG.rsvpPhone && !CONFIG.SHEET_URL) $("#sendBtn").hidden = true;
@@ -1027,6 +1031,7 @@ const io = "IntersectionObserver" in window ? new IntersectionObserver((es) => e
 document.querySelectorAll(".event, .timeline li, .gp, .scratch, .count-wrap, .form-actions, .preview").forEach((el, i) => { el.classList.add("rv"); el.style.setProperty("--rd", ((i % 3) * .08) + "s"); });
 const curtain = $("#curtain"), gateCard = $("#gateCard"), dotsEl = $("#dots");
 let current = 0, busy = true, opened = false, navigated = false;
+const promiseChk = $("#promiseChk"), promiseHint = $("#promiseHint"), reqIdx = pages.findIndex(p => p.id === "pgRequest");
 const TURN = reduceMotion ? 0 : 300;
 
 pages.forEach((p, i) => {
@@ -1040,6 +1045,9 @@ function updateNav() {
   document.documentElement.style.setProperty("--prog", ((current + 1) / pages.length).toFixed(3));
   $("#backBtn").disabled = current === 0;
   $("#nextBtn").disabled = current === pages.length - 1;
+  const locked = current === reqIdx && !promiseChk.checked && current < pages.length - 1;
+  $("#nextBtn").setAttribute("aria-disabled", locked ? "true" : "false");
+  $("#nextBtn").classList.toggle("locked", locked);
   [...dotsEl.children].forEach((d, i) => d.setAttribute("aria-current", i === current ? "true" : "false"));
   $("#count").textContent = `${pages[current].dataset.title} (${current + 1} of ${pages.length})`;
 }
@@ -1079,8 +1087,20 @@ function show(i) {
   updateNav();
   updateCue();
 }
+/* Nobody gets past the health request until "I promise" is ticked (Next, swipe, keys, dots, history). */
+function gateBlocks(i) {
+  if (promiseChk.checked || i <= reqIdx || current > reqIdx) return false;
+  return true;
+}
 function go(i, fromHistory) {
   if (busy || !opened || i === current || i < 0 || i >= pages.length) return;
+  if (gateBlocks(i)) {
+    if (current !== reqIdx) { i = reqIdx; if (i === current) return; }
+    else {
+      promiseHint.className = "small error"; promiseHint.textContent = "Please tick \u201cI promise\u201d first. It keeps Avree safe.";
+      promiseChk.focus({ preventScroll: true }); buzz(30); return;
+    }
+  }
   busy = true; navigated = true;
   $("#nextBtn").classList.remove("nudge");
   $("#book").style.setProperty("--dir", i > current ? 1 : -1);
@@ -1107,7 +1127,7 @@ addEventListener("keydown", (e) => {
 let tx = 0, ty = 0;
 addEventListener("touchstart", (e) => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, { passive: true });
 addEventListener("touchend", (e) => {
-  if (e.target.closest("input, textarea, .viewer, .sky, .scratch, .cake, .pledge, .curtain")) return;
+  if (e.target.closest("input, textarea, .viewer, .sky, .scratch, .cake, .promise, .curtain")) return;
   const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
   if (Math.abs(dx) > 60 && Math.abs(dy) < 70) go(current + (dx < 0 ? 1 : -1));
 }, { passive: true });
@@ -1485,41 +1505,13 @@ document.addEventListener("click", async (e) => {
   b._t = setTimeout(() => { b.textContent = b.dataset.label; }, 2500);
 });
 
-/* ---------- A request: press and hold to promise ---------- */
-const pledge = $("#pledge");
-let holdTimer = null, promised = false;
-function confirmPledge() {
-  if (promised) return;
-  promised = true;
-  clearTimeout(holdTimer);
-  pledge.classList.remove("holding");
-  pledge.classList.add("done");
-  pledge.setAttribute("aria-pressed", "true");
-  $("#pledgeText").textContent = "You promised. Thank you!";
-  $("#pledgeHint").textContent = "";
-  const s = $("#stamp"); s.hidden = false; s.classList.add("show");
-  const r = pledge.getBoundingClientRect();
-  burst(r.left + r.width / 2, r.top, 40);
-  buzz([15, 30, 15]);
-}
-pledge.addEventListener("pointerdown", (e) => {
-  if (promised) return;
-  if (pledge.setPointerCapture) pledge.setPointerCapture(e.pointerId);
-  pledge.classList.add("holding");
-  $("#pledgeHint").textContent = "Keep holding...";
-  holdTimer = setTimeout(confirmPledge, 1000);
+/* ---------- A request: tick "I promise" before the next page ---------- */
+promiseChk.addEventListener("change", () => {
+  promiseHint.className = "small";
+  promiseHint.textContent = promiseChk.checked ? "Thank you for taking care of Avree." : "Please tick the box to go to the next page.";
+  updateNav();
+  if (promiseChk.checked) { const r = promiseChk.getBoundingClientRect(); burst(r.left + 20, r.top, 24); buzz([15, 30, 15]); }
 });
-function cancelHold() {
-  if (promised || !pledge.classList.contains("holding")) return;
-  clearTimeout(holdTimer);
-  pledge.classList.remove("holding");
-  $("#pledgeHint").textContent = "Hold a little longer to promise.";
-}
-pledge.addEventListener("pointerup", cancelHold);
-pledge.addEventListener("pointercancel", cancelHold);
-pledge.addEventListener("pointerleave", cancelHold);
-pledge.addEventListener("contextmenu", (e) => e.preventDefault());
-pledge.addEventListener("click", (e) => { if (e.detail === 0) confirmPledge(); }); // keyboard (Enter or Space)
 
 /* ---------- Add to Apple or Outlook calendar (.ics) ---------- */
 document.addEventListener("click", (e) => {
