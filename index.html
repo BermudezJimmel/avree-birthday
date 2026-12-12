@@ -182,9 +182,10 @@
   .event .actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); gap: .5rem; margin-top: .6rem; }
   .event .actions .btn { padding: .5rem .8rem; }
   #ytBox { position: fixed; left: 0; bottom: 0; width: 1px; height: 1px; overflow: hidden; opacity: 0; pointer-events: none; }
-  .music { position: fixed; top: calc(.5rem + env(safe-area-inset-top)); right: .5rem; z-index: 45; width: 2.75rem; height: 2.75rem; border-radius: 50%; border: 0; background: rgba(255,255,255,.88); color: var(--ube-deep); font-size: 1.15rem; line-height: 1; box-shadow: 0 1px 6px rgba(0,0,0,.25); cursor: pointer; }
+  .music { position: fixed; top: calc(.5rem + env(safe-area-inset-top)); right: .5rem; z-index: 45; width: 2.75rem; height: 2.75rem; min-width: 44px; min-height: 44px; padding: 0; display: grid; place-items: center; border-radius: 50%; border: 2px solid var(--ube-deep); background: #fff; color: var(--ube-deep); box-shadow: 0 2px 8px rgba(0,0,0,.3); cursor: pointer; }
+  .music:focus-visible { outline: 3px solid var(--mango); outline-offset: 2px; }
   .music[hidden] { display: none; }
-  .music.off { opacity: .7; }
+  .music.off { background: var(--ube-deep); color: #fff; }
   .parking { margin-top: .5rem; font-weight: 700; }
   .gift-detail { margin-top: .5rem; font-weight: 700; }
   .qr { display: block; width: 15rem; max-width: 100%; height: auto; margin-top: .75rem; border-radius: .75rem; background: #fff; border: 1px solid rgba(0,0,0,.12); }
@@ -704,7 +705,7 @@
 
 <!-- Background music: hidden YouTube player. Starts at the curtain gesture. The page works without it. -->
 <div id="ytBox" aria-hidden="true"><div id="ytPlayer"></div></div>
-<button class="music" id="musicBtn" type="button" aria-label="Mute the music" aria-pressed="false" hidden>&#128266;</button>
+<button class="music" id="musicBtn" type="button" aria-label="Mute the music" aria-pressed="false" hidden><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M3 9v6h4l5 4V5L7 9z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
 
 <script>
 /* ===== Edit everything here. All dates, places, and names come from this block. ===== */
@@ -1085,6 +1086,7 @@ addEventListener("touchend", (e) => {
 const MUSIC_ID = "-K40fnHrekY";
 let yt = null, ytReady = false, musicWanted = false, musicMuted = false;
 const musicBtn = $("#musicBtn");
+const ICON_ON = '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M3 9v6h4l5 4V5L7 9z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>', ICON_OFF = '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M3 9v6h4l5 4V5L7 9z" fill="currentColor"/><path d="M16 9l5 6M21 9l-5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
 function musicPlay() { try { if (ytReady && yt && !musicMuted) { yt.unMute(); yt.playVideo(); } } catch {} }
 function startMusic() { musicWanted = true; musicBtn.hidden = false; musicPlay(); }
 window.onYouTubeIframeAPIReady = () => {
@@ -1111,7 +1113,7 @@ musicBtn.addEventListener("click", () => {
   musicBtn.setAttribute("aria-pressed", String(musicMuted));
   musicBtn.setAttribute("aria-label", musicMuted ? "Unmute the music" : "Mute the music");
   musicBtn.classList.toggle("off", musicMuted);
-  musicBtn.innerHTML = musicMuted ? "&#128263;" : "&#128266;";
+  musicBtn.innerHTML = musicMuted ? ICON_OFF : ICON_ON;
   try { if (musicMuted) yt && yt.pauseVideo(); else musicPlay(); } catch {}
 });
 
