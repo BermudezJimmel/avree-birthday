@@ -181,8 +181,14 @@
   .event .where { margin: 0; line-height: 1.4; }
   .event .actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); gap: .5rem; margin-top: .6rem; }
   .event .actions .btn { padding: .5rem .8rem; }
+  #ytBox { position: fixed; left: 0; bottom: 0; width: 1px; height: 1px; overflow: hidden; opacity: 0; pointer-events: none; }
+  .music { position: fixed; top: calc(.5rem + env(safe-area-inset-top)); right: .5rem; z-index: 45; width: 2.75rem; height: 2.75rem; min-width: 44px; min-height: 44px; padding: 0; display: grid; place-items: center; border-radius: 50%; border: 2px solid var(--ube-deep); background: #fff; color: var(--ube-deep); box-shadow: 0 2px 8px rgba(0,0,0,.3); cursor: pointer; }
+  .music:focus-visible { outline: 3px solid var(--mango); outline-offset: 2px; }
+  .music[hidden] { display: none; }
+  .music.off { background: var(--ube-deep); color: #fff; }
+  .parking { margin-top: .5rem; font-weight: 700; }
   .gift-detail { margin-top: .5rem; font-weight: 700; }
-  .qr { display: block; width: 11rem; height: auto; margin-top: .75rem; border-radius: .5rem; background: #fff; }
+  .qr { display: block; width: 15rem; max-width: 100%; height: auto; margin-top: .75rem; border-radius: .75rem; background: #fff; border: 1px solid rgba(0,0,0,.12); }
 
   /* Program */
   .timeline { list-style: none; padding: 0; border-left: 2px dotted var(--gold); margin-left: .5rem; }
@@ -468,11 +474,11 @@
 
 <noscript>
   <div class="ns">
-    <p>Imbitasyon</p>
+    <p>Invitation</p>
     <h1>Avree</h1>
     <p>You're invited to the first birthday of Avree Bermudez.</p>
-    <p><strong>Saturday, December 12, 2026, 12:30 PM</strong> (placeholder date)</p>
-    <p>Celebration: Your venue name here, Venue address, City, Philippines</p>
+    <p><strong>Saturday, January 16, 2027, 11:00 AM to 1:00 PM</strong></p>
+    <p>Celebration: Jollibee Deparo Bagumbong Drive Thru, Deparo, Bagumbong, Caloocan City, Philippines. There is parking, but it is limited.</p>
     <p>Please reply by December 1, 2026. Contact: your phone number here.</p>
     <p>With love, Jim &amp; Angela Bermudez</p>
     <p>Turn on JavaScript to see the full interactive invitation.</p>
@@ -644,14 +650,13 @@
         </div>
         <div class="form-actions">
           <button class="btn" type="submit" id="sendBtn">Send my reply by text</button>
-          <button class="btn ghost" type="button" id="copyBtn">Copy my reply</button>
           <button class="btn ghost" type="button" id="msgrBtn" hidden>Reply on Messenger</button>
           <button class="btn ghost" type="button" id="vbrBtn" hidden>Reply on Viber</button>
         </div>
         <p class="status" id="status" role="status"></p>
         <p class="thank-card" id="thankCard" role="status" hidden></p>
       </form>
-      <p class="thanks">Maraming salamat!</p>
+      <p class="thanks">Thank you so much!</p>
       <p class="hosts" id="hosts"></p>
     </div>
   </section>
@@ -675,7 +680,7 @@
   <div class="half l"></div>
   <div class="half r"></div>
   <div class="gate-card" id="gateCard">
-    <p>Imbitasyon</p>
+    <p>Invitation</p>
     <svg class="crown" viewBox="0 0 200 64" aria-hidden="true"><use href="#crownArt"/></svg>
     <h1>Avree</h1>
     <p>You're invited to a first birthday.</p>
@@ -698,29 +703,34 @@
 
 <canvas id="confetti" aria-hidden="true"></canvas>
 
+<!-- Background music: hidden YouTube player. Starts at the curtain gesture. The page works without it. -->
+<div id="ytBox" aria-hidden="true"><div id="ytPlayer"></div></div>
+<button class="music" id="musicBtn" type="button" aria-label="Mute the music" aria-pressed="false" hidden><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M3 9v6h4l5 4V5L7 9z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+
 <script>
 /* ===== Edit everything here. All dates, places, and names come from this block. ===== */
 const CONFIG = {
-  // Placeholder date: Saturday, December 12, 2026, 12:30 PM, Philippine time (+08:00). Change to your real date.
-  start: "2026-12-12T12:30:00+08:00",
+  // Saturday, January 16, 2027, 11:00 AM Philippine time (+08:00). The party ends at 1:00 PM (see endTime below).
+  start: "2027-01-16T11:00:00+08:00",
   hosts: "With love, Jim & Angela Bermudez",
-  welcome: "Avree is turning one, and we, Jim and Angela, are celebrating her first birthday. Please join us for the handaan, the games, and the cake.",
+  welcome: "Avree is turning one, and we, Jim and Angela, are celebrating her first birthday. Please join us for the party, the games, and the cake.",
   events: [
-    { title: "Handaan (Celebration)", time: "12:30 PM", place: "Your venue name here", address: "Venue address, City, Philippines", mapQuery: "Your venue name here" }
+    { title: "Celebration", time: "11:00 AM to 1:00 PM", place: "Jollibee Deparo Bagumbong Drive Thru", address: "Deparo, Bagumbong, Caloocan City, Philippines",
+      mapUrl: "https://maps.app.goo.gl/FkGZKejgkFxCSUES8", wazeUrl: "https://waze.com/ul?ll=14.7524088%2C121.0169906&navigate=yes",
+      note: "There is parking, but it is limited." }
   ],
   // Times must look like "9:30 AM" so the page can mark the step that is happening now on the day.
   program: [
-    { time: "12:30 PM", text: "Lunch and photos at the venue" },
-    { time: "2:00 PM",  text: "Avree's first birthday program and games" },
-    { time: "3:00 PM",  text: "Cake and thank-you moment" }
+    { time: "11:00 AM", text: "Lunch and photos at the venue" },
+    { time: "11:45 AM", text: "Avree's first birthday program and games" },
+    { time: "12:30 PM", text: "Cake and thank-you moment" }
   ],
   giftIntro: "Your presence is the best gift we could ask for. If you'd like to give something for Avree, here are two ways.",
   giftOptions: [
     { title: "Gift", text: "A small toy, book, or keepsake for Avree is always welcome. You can hand it to us at the party.", detail: "" },
-    // detail: the line guests see. copy: what the Copy button copies (leave empty to hide the button).
-    // qr: a QR code image in this folder, for example gcash-qr.png (it only shows if the file exists).
+    // detail: the line guests see. qr: the QR image (images/gift-qr.png); it only shows if the file loads.
     { title: "Monetary", text: "A monetary gift will go toward Avree's savings and future. You may give it in person or send it online.",
-      detail: "GCash: 09XX XXX XXXX (Jim or Angela Bermudez)", copy: "09XXXXXXXXX", copyLabel: "GCash number", qr: "gcash-qr.png" }
+      detail: "Scan with your banking app", qr: "images/gift-qr.png" }
   ],
   ruleNote: "Avree is still very small, and her immune system is still growing. Please do not kiss her. Smiles, waves, and hellos are very welcome. If you have a cough or cold, we kindly ask that you keep a little distance. Thank you for loving her gently.",
   rsvpNote: "Please reply by December 1, 2026 so we can prepare enough food and seats.",
@@ -758,7 +768,7 @@ function esc(s) { return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<"
 const pad = (n) => String(n).padStart(2, "0");
 const utc = (d) => d.getUTCFullYear() + pad(d.getUTCMonth() + 1) + pad(d.getUTCDate()) + "T" + pad(d.getUTCHours()) + pad(d.getUTCMinutes()) + "00Z";
 const EVENT_TITLE = "Avree's First Birthday";
-const endTime = new Date(+start + 5 * 36e5);
+const endTime = new Date(+start + 2 * 36e5); // 11:00 AM to 1:00 PM
 
 /* ---------- Fill content ---------- */
 const sentences = (t) => t.split(/(?<=[.!?])\s+/);
@@ -767,7 +777,7 @@ lines($("#welcome"), CONFIG.welcome);
 $("#sdDay").textContent = part({ weekday: "long" });
 $("#sdDate").textContent = part({ month: "long", day: "numeric" });
 $("#sdYear").textContent = part({ year: "numeric" });
-$("#sdTime").textContent = `The celebration starts at ${CONFIG.events[0].time}`;
+$("#sdTime").textContent = `The celebration is from ${CONFIG.events[0].time}`;
 lines($("#giftIntro"), CONFIG.giftIntro);
 lines($("#ruleNote"), CONFIG.ruleNote, ["Please do not kiss her."]);
 lines($("#rsvpNote"), CONFIG.rsvpNote, ["December 1, 2026"]);
@@ -786,15 +796,17 @@ const gcalUrl = (ev) => "https://calendar.google.com/calendar/render?action=TEMP
   + "&details=" + encodeURIComponent(CONFIG.hosts);
 
 $("#events").innerHTML = CONFIG.events.map((e, i) => {
-  const q = encodeURIComponent(e.mapQuery || e.address);
+  const q = encodeURIComponent(e.mapQuery || e.place + ", " + e.address);
+  const gmap = e.mapUrl || "https://www.google.com/maps/search/?api=1&query=" + q, waze = e.wazeUrl || "https://waze.com/ul?q=" + q + "&navigate=yes";
   return `
   <article class="event">
     <h3>${esc(e.title)}</h3>
     <p class="when"><span class="ic" aria-hidden="true">&#128197;</span><b>${esc(fmtDate.format(start))}</b><br><span class="ic" aria-hidden="true">&#128337;</span><b>${esc(e.time)}</b></p>
     <p class="where"><span class="ic" aria-hidden="true">&#128205;</span><b>${esc(e.place)}</b><br><span class="ic" aria-hidden="true"></span>${esc(e.address)}</p>
+    ${e.note ? `<p class="parking"><span class="ic" aria-hidden="true">&#128663;</span>${esc(e.note)}</p>` : ""}
     <div class="actions">
-      <a class="btn" target="_blank" rel="noopener" aria-label="Open in Google Maps" href="${esc("https://www.google.com/maps/search/?api=1&query=" + q)}">Google Maps</a>
-      <a class="btn ghost" target="_blank" rel="noopener" aria-label="Open in Waze" href="${esc("https://waze.com/ul?q=" + q + "&navigate=yes")}">Waze</a>
+      <a class="btn" target="_blank" rel="noopener" aria-label="Open in Google Maps" href="${esc(gmap)}">Google Maps</a>
+      <a class="btn ghost" target="_blank" rel="noopener" aria-label="Open in Waze" href="${esc(waze)}">Waze</a>
       ${i === 0 ? `<a class="btn ghost" target="_blank" rel="noopener" aria-label="Add to Google Calendar" href="${esc(gcalUrl(e))}">+ Google Calendar</a>
       <button class="btn ghost" type="button" id="calBtn" aria-label="Add to Apple or Outlook calendar">+ Apple / Outlook</button>` : ""}
     </div>
@@ -809,7 +821,7 @@ $("#giftOptions").innerHTML = CONFIG.giftOptions.map(g => `
     <p>${esc(g.text)}</p>
     ${g.detail ? `<p class="gift-detail">${esc(g.detail)}</p>` : ""}
     ${g.copy ? `<div class="actions"><button class="btn ghost" type="button" data-copy="${esc(g.copy)}">Copy ${esc(g.copyLabel || "number")}</button></div>` : ""}
-    ${g.qr ? `<img class="qr" data-src="${esc(g.qr)}" alt="${esc(g.title)} QR code" hidden>` : ""}
+    ${g.qr ? `<img class="qr" data-src="${esc(g.qr)}" alt="QR code for the monetary gift. Scan it with your banking app." hidden>` : ""}
   </article>`).join("");
 document.querySelectorAll("img.qr").forEach(img => {
   const probe = new Image();
@@ -1070,12 +1082,48 @@ addEventListener("touchend", (e) => {
   if (Math.abs(dx) > 60 && Math.abs(dy) < 70) go(current + (dx < 0 ? 1 : -1));
 }, { passive: true });
 
+/* ---------- Background music (YouTube IFrame API). Loads at page start, plays on the curtain gesture ---------- */
+const MUSIC_ID = "TCp-0kOHij8";
+let yt = null, ytReady = false, musicWanted = false, musicMuted = false;
+const musicBtn = $("#musicBtn");
+const ICON_ON = '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M3 9v6h4l5 4V5L7 9z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>', ICON_OFF = '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M3 9v6h4l5 4V5L7 9z" fill="currentColor"/><path d="M16 9l5 6M21 9l-5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+function musicPlay() { try { if (ytReady && yt && !musicMuted) { yt.unMute(); yt.playVideo(); } } catch {} }
+function startMusic() { musicWanted = true; musicBtn.hidden = false; musicPlay(); }
+window.onYouTubeIframeAPIReady = () => {
+  try {
+    yt = new YT.Player("ytPlayer", {
+      width: "1", height: "1", videoId: MUSIC_ID,
+      playerVars: { loop: 1, playlist: MUSIC_ID, controls: 0, playsinline: 1, rel: 0, disablekb: 1, fs: 0, iv_load_policy: 3, origin: location.origin },
+      events: {
+        onReady: () => { ytReady = true; try { yt.setVolume(60); } catch {} if (musicWanted) musicPlay(); },
+        onStateChange: (e) => { if (e.data === 0 && !musicMuted) { try { yt.seekTo(0); yt.playVideo(); } catch {} } },
+        onError: () => { musicBtn.hidden = true; musicWanted = false; }
+      }
+    });
+  } catch { musicBtn.hidden = true; }
+};
+try {
+  const ys = document.createElement("script");
+  ys.src = "https://www.youtube.com/iframe_api"; ys.async = true;
+  ys.onerror = () => { musicBtn.hidden = true; musicWanted = false; };
+  document.head.appendChild(ys);
+} catch {}
+musicBtn.addEventListener("click", () => {
+  musicMuted = !musicMuted;
+  musicBtn.setAttribute("aria-pressed", String(musicMuted));
+  musicBtn.setAttribute("aria-label", musicMuted ? "Unmute the music" : "Mute the music");
+  musicBtn.classList.toggle("off", musicMuted);
+  musicBtn.innerHTML = musicMuted ? ICON_OFF : ICON_ON;
+  try { if (musicMuted) yt && yt.pauseVideo(); else musicPlay(); } catch {}
+});
+
 /* ---------- Opening the curtain: swipe or drag it apart (or up), or use the keyboard ---------- */
 function openInvite() {
   if (opened) return;
   opened = true;
   drag = null;
   curtain.classList.remove("peek", "intro", "dragging");
+  startMusic();
   gateCard.style.opacity = "";
   gateCard.classList.add("gone");
   if (reduceMotion) curtain.classList.add("fade"); // simple fade, no sliding
@@ -1169,7 +1217,7 @@ function pop(b, color) {
   popped++;
   const hint = $("#hint");
   if (popped === colors.length) {
-    hint.innerHTML = 'Salamat! Avree says see you soon. <button class="btn" style="padding:.5rem 1rem;margin-left:.4rem" id="again" type="button">Again</button>';
+    hint.innerHTML = 'Thank you! Avree says see you soon. <button class="btn" style="padding:.5rem 1rem;margin-left:.4rem" id="again" type="button">Again</button>';
     $("#again").addEventListener("click", () => { makeBalloons(); hint.textContent = "Tap the balloons."; });
     burst(innerWidth / 2, innerHeight * .4, 120);
   } else {
@@ -1244,7 +1292,7 @@ function tick() {
   const ms = start - Date.now();
   if (ms <= 0) {
     const over = Date.now() >= new Date(CONFIG.start.slice(0, 10) + "T00:00:00+08:00").getTime() + 864e5;
-    $("#cdLabel").textContent = over ? "Thank you for celebrating with Avree. Salamat sa inyong lahat!" : "Today is Avree's big day!";
+    $("#cdLabel").textContent = over ? "Thank you for celebrating with Avree. Thank you, everyone!" : "Today is Avree's big day!";
     $("#countRow").hidden = true; return;
   }
   let diff = ms;
@@ -1361,7 +1409,7 @@ $("#saveWish").addEventListener("click", () => {
   if (!w) { out.textContent = "Write a short wish first."; $("#wish").focus(); return; }
   try { localStorage.setItem(WALL_KEY, JSON.stringify([w.slice(0, 280), ...readWall()].slice(0, 20))); } catch {}
   drawWall();
-  out.textContent = "Salamat! Your wish is saved on this device. Send it to us from the last page.";
+  out.textContent = "Thank you! Your wish is saved on this device. Send it to us from the last page.";
   const r = $("#saveWish").getBoundingClientRect();
   burst(r.left + r.width / 2, r.top, 40, ["#FBE0B0", "#F7B8CD", "#FFFAF5"]);
   buzz(15);
@@ -1417,7 +1465,7 @@ function confirmPledge() {
   pledge.classList.remove("holding");
   pledge.classList.add("done");
   pledge.setAttribute("aria-pressed", "true");
-  $("#pledgeText").textContent = "You promised. Salamat!";
+  $("#pledgeText").textContent = "You promised. Thank you!";
   $("#pledgeHint").textContent = "";
   const s = $("#stamp"); s.hidden = false; s.classList.add("show");
   const r = pledge.getBoundingClientRect();
@@ -1528,7 +1576,6 @@ form.addEventListener("submit", (e) => {
 });
 $("#msgrBtn").addEventListener("click", () => sendVia(`https://m.me/${encodeURIComponent(CONFIG.rsvpMessenger)}`, "Messenger"));
 $("#vbrBtn").addEventListener("click", () => sendVia(`viber://chat?number=%2B${CONFIG.rsvpViber}`, "Viber"));
-$("#copyBtn").addEventListener("click", () => { const t = buildMessage(); if (t) copy(t); });
 async function copy(text) {
   try { await navigator.clipboard.writeText(text); status.textContent = "Copied. Paste it into Messenger, Viber, or text to send."; buzz(15); }
   catch { status.textContent = "Copy didn't work. Please select and copy the reply above."; return; }
@@ -1536,7 +1583,7 @@ async function copy(text) {
   if (isGoing()) burst(innerWidth / 2, innerHeight / 2, 50);
 }
 /* Save a reply to the Google Sheet. no-cors + text/plain avoids a CORS preflight, so the answer is opaque:
-   only a network failure or timeout counts as an error. The Messenger, Viber and copy buttons stay as backup. */
+   only a network failure or timeout counts as an error. The Messenger and Viber buttons stay as backup. */
 async function sheetSend(p, st, btn, ok) {
   const label = btn.textContent;
   st.className = "status"; st.textContent = "Sending..."; btn.disabled = true;
@@ -1551,12 +1598,12 @@ async function sheetSend(p, st, btn, ok) {
   }
   btn.disabled = false;
   if (good) { st.textContent = "Sent. Thank you!"; ok(); }
-  else { st.className = "status error"; st.textContent = "We could not send that just now. Please tap the button to try again, or use Copy, Messenger or Viber."; btn.textContent = "Try again"; setTimeout(() => { if (btn.textContent === "Try again") btn.textContent = label; }, 60000); }
+  else { st.className = "status error"; st.textContent = "We could not send that just now. Please tap the button to try again."; btn.textContent = "Try again"; setTimeout(() => { if (btn.textContent === "Try again") btn.textContent = label; }, 60000); }
 }
 setGuests(1);
 function thank() {
   const c = $("#thankCard");
-  c.textContent = isGoing() ? `Salamat, ${$("#name").value.trim()}! We can't wait to celebrate with you.` : `Salamat, ${$("#name").value.trim()}. We'll miss you and feel your love.`;
+  c.textContent = isGoing() ? `Thank you, ${$("#name").value.trim()}! We can't wait to celebrate with you.` : `Thank you, ${$("#name").value.trim()}. We'll miss you and feel your love.`;
   c.hidden = false;
 }
 
