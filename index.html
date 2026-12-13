@@ -558,7 +558,7 @@
       <h2 class="title">Save the date</h2>
       <p class="note" id="welcome"></p>
       <div class="scratch" id="scratch">
-        <div class="scratch-under">
+        <div class="scratch-under" id="scratchUnder" aria-hidden="true">
           <p class="sd-day" id="sdDay"></p>
           <p class="sd-date" id="sdDate"></p>
           <p class="sd-year" id="sdYear"></p>
@@ -826,10 +826,6 @@ const endTime = new Date(+start + 2 * 36e5); // 11:00 AM to 1:00 PM
 const sentences = (t) => t.split(/(?<=[.!?])\s+/);
 const lines = (el, t, bold) => { el.innerHTML = sentences(t).map(x => { let h = esc(x); (bold || []).forEach(b => { h = h.replace(esc(b), "<b>$&</b>"); }); return `<span class="ln">${h}</span>`; }).join(""); };
 lines($("#welcome"), CONFIG.welcome);
-$("#sdDay").textContent = part({ weekday: "long" });
-$("#sdDate").textContent = part({ month: "long", day: "numeric" });
-$("#sdYear").textContent = part({ year: "numeric" });
-$("#sdTime").textContent = `The celebration is from ${CONFIG.events[0].time}`;
 lines($("#giftIntro"), CONFIG.giftIntro);
 lines($("#rsvpNote"), CONFIG.rsvpNote, ["December 1, 2026"]);
 $("#hosts").textContent = CONFIG.hosts;
@@ -846,13 +842,14 @@ const gcalUrl = (ev) => "https://calendar.google.com/calendar/render?action=TEMP
   + "&location=" + encodeURIComponent(ev.place + ", " + ev.address)
   + "&details=" + encodeURIComponent(CONFIG.hosts);
 
+const whenHtml = (e) => `<span class="ic" aria-hidden="true">&#128197;</span><b>${esc(fmtDate.format(start))}</b><br><span class="ic" aria-hidden="true">&#128337;</span><b>${esc(e.time)}</b>`;
 $("#events").innerHTML = CONFIG.events.map((e, i) => {
   const q = encodeURIComponent(e.mapQuery || e.place + ", " + e.address);
   const gmap = e.mapUrl || "https://www.google.com/maps/search/?api=1&query=" + q, waze = e.wazeUrl || "https://waze.com/ul?q=" + q + "&navigate=yes";
   return `
   <article class="event">
     <h3>${esc(e.title)}</h3>
-    <p class="when"><span class="ic" aria-hidden="true">&#128197;</span><b>${esc(fmtDate.format(start))}</b><br><span class="ic" aria-hidden="true">&#128337;</span><b>${esc(e.time)}</b></p>
+    <p class="when" hidden data-secret></p>
     <p class="where"><span class="ic" aria-hidden="true">&#128205;</span><b>${esc(e.place)}</b><br><span class="ic" aria-hidden="true"></span>${esc(e.address)}</p>
     ${e.note ? `<p class="parking"><span class="ic" aria-hidden="true">&#128663;</span>${esc(e.note)}</p>` : ""}
     <div class="actions">
@@ -1356,6 +1353,14 @@ function checkScratch() {
 function revealDate() {
   if (sDone) return;
   sDone = true;
+  /* The date text is only put on the page now, so it is not in the page before the reveal. */
+  $("#sdDay").textContent = part({ weekday: "long" });
+  $("#sdDate").textContent = part({ month: "long", day: "numeric" });
+  $("#sdYear").textContent = part({ year: "numeric" });
+  $("#sdTime").textContent = `The celebration is from ${CONFIG.events[0].time}`;
+  $("#scratchUnder").removeAttribute("aria-hidden");
+  document.querySelectorAll("#events [data-secret]").forEach((el, i) => { el.innerHTML = whenHtml(CONFIG.events[i] || CONFIG.events[0]); el.hidden = false; });
+  tick();
   sCv.classList.add("done");
   $("#revealBtn").hidden = true;
   $("#scratchHint").hidden = true;
@@ -1368,6 +1373,7 @@ $("#revealBtn").addEventListener("click", revealDate);
 addEventListener("resize", () => { if (pages[current].id === "pgDate") initScratch(); });
 
 function tick() {
+  if (!sDone) return;
   const ms = start - Date.now();
   if (ms <= 0) {
     const over = Date.now() >= new Date(CONFIG.start.slice(0, 10) + "T00:00:00+08:00").getTime() + 864e5;
