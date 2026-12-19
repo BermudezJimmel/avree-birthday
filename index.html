@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Avree's First Birthday</title>
 <meta name="description" content="You're invited to the first birthday celebration of Avree Bermudez.">
+<link rel="icon" href="data:,">
 <meta name="theme-color" content="#8A3F5D">
 <!-- og:url and image URLs point to this repo's GitHub Pages address. Change them if the page moves (see FILL-IN.md). -->
 <meta property="og:type" content="website">
@@ -118,10 +119,6 @@
 
   /* Welcome */
   .welcome { text-align: center; }
-  .photo { position: relative; width: clamp(5.5rem, min(34vw, 19svh), 12rem); aspect-ratio: 4 / 5; margin: 0 auto 1rem; border-radius: 999px 999px 1rem 1rem; overflow: hidden; border: 4px solid var(--mango); background: var(--ube-deep); }
-  .photo img { width: 100%; height: 100%; object-fit: cover; display: block; transform-origin: 50% 40%; }
-  .photo-empty { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 1rem; cursor: pointer; font-size: .95rem; }
-  .photo:focus-within { outline: 3px solid var(--mango); outline-offset: 3px; }
   .welcome h1 { font-family: var(--display); font-weight: 400; font-size: clamp(3.2rem, min(20vw, 11svh), 8rem); line-height: .9; }
   .welcome .join { position: relative; display: block; width: fit-content; max-width: 100%; margin: 0 auto .35rem; padding: 0 1.1rem; font-family: var(--display); font-weight: 400; font-size: clamp(1.7rem, 8.4vw, 2.7rem); line-height: 1.08; letter-spacing: .01em; text-wrap: balance;
     background: linear-gradient(100deg, #8F5800 0%, #B0285A 45%, #9A6200 100%) 0 0 / 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; -webkit-text-stroke: .6px #A0405F;
@@ -151,18 +148,11 @@
   @keyframes pop { to { transform: scale(1.5); opacity: 0; } }
 
   /* Cinematic motion on the welcome page. Each runs once. */
-  .page.in .photo img { animation: push 18s cubic-bezier(.2,.6,.3,1) both; }
   @keyframes push { from { transform: scale(1); } to { transform: scale(1.14); } }
-  .photo::after {
-    content: ""; position: absolute; inset: 0; pointer-events: none;
-    background: linear-gradient(110deg, transparent 35%, rgba(255,255,255,.38) 50%, transparent 65%);
-    transform: translateX(-130%);
   }
-  .page.in .photo::after { animation: sweep 1.6s ease-in-out .9s both; }
   @keyframes sweep { from { transform: translateX(-130%); } to { transform: translateX(130%); } }
   .page.in .welcome h1 { animation: focus 1.5s cubic-bezier(.2,.7,.2,1) .25s both; }
   @keyframes focus { from { opacity: 0; filter: blur(10px); transform: scale(1.18); } to { opacity: 1; filter: blur(0); transform: none; } }
-  .welcome .photo { translate: calc(var(--px, 0) * 10px) calc(var(--py, 0) * 8px); transition: translate .3s ease-out; }
   .welcome h1 { translate: calc(var(--px, 0) * -6px) calc(var(--py, 0) * -4px); transition: translate .3s ease-out; }
   .welcome .sky { translate: calc(var(--px, 0) * -14px) 0; transition: translate .3s ease-out; }
 
@@ -197,7 +187,6 @@
   .music.off { background: var(--ube-deep); color: #fff; }
   .parking { margin-top: .5rem; font-weight: 700; }
   .gift-detail { margin-top: .5rem; font-weight: 700; }
-  .qr { display: block; width: 15rem; max-width: 100%; height: auto; margin-top: .75rem; border-radius: .75rem; background: #fff; border: 1px solid rgba(0,0,0,.12); }
 
   /* Program */
   .timeline { list-style: none; padding: 0; border-left: 2px dotted var(--gold); margin-left: .5rem; }
@@ -277,11 +266,6 @@
   .choice span { display: inline-flex; align-items: center; min-height: 2.75rem; border: 2px solid var(--ube); border-radius: 999px; padding: .4rem 1.1rem; cursor: pointer; transition: background-color .15s, color .15s; }
   .choice input:checked + span { background: var(--ube); color: var(--white); }
   .choice input:focus-visible + span { outline: 3px solid var(--mango); outline-offset: 3px; }
-  .stepper { display: inline-flex; align-items: center; gap: .9rem; }
-  .step { width: 2.75rem; height: 2.75rem; border-radius: 50%; border: 2px solid var(--ube); background: var(--white); color: var(--ube); font-size: 1.4rem; font-weight: 700; line-height: 1; display: grid; place-items: center; padding: 0; transition: background-color .15s; }
-  .step:hover { background-color: var(--ube-mist); }
-  .step:disabled { opacity: .35; cursor: default; }
-  #guestsOut { min-width: 2ch; text-align: center; font-family: var(--display); font-size: 1.8rem; color: var(--ube); }
   .preview { border-left: 4px solid var(--mango); background: var(--ube-mist); padding: .5rem .85rem; line-height: 1.45; border-radius: 0 .6rem .6rem 0; }
   .form-actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: .5rem; }
   .form-actions .btn[hidden] { display: none; }
@@ -419,21 +403,6 @@
   .wall li { background: rgba(255,255,255,.6); border-left: 4px solid var(--mango); border-radius: 0 .6rem .6rem 0; padding: .5rem .85rem; animation: rise .5s both; }
   .thank-card { margin-top: 1rem; padding: 1rem 1.25rem; border-radius: 1rem; background: var(--ube); color: var(--white); font-family: var(--display); font-size: 1.25rem; animation: rise .6s both; }
 
-  /* Photo spots */
-  .spot { position: relative; width: clamp(9rem, 46vw, 14rem); aspect-ratio: 4 / 5; margin: 0 auto 1rem; padding: .4rem; border-radius: 1.4rem; background: var(--white); border: 3px solid var(--mango); box-shadow: 0 .5rem 1.4rem rgba(42,27,71,.25), 0 0 0 .35rem rgba(251,224,176,.25); rotate: -1.5deg; }
-  .spot:nth-of-type(even) { rotate: 1.5deg; }
-  .spot.photo { width: clamp(5.5rem, min(34vw, 19svh), 12rem); margin: 0 auto .6rem; border-radius: 999px 999px 1.4rem 1.4rem; overflow: hidden; }
-  .spot-btn { display: block; position: relative; width: 100%; height: 100%; padding: 0; border: 0; border-radius: inherit; overflow: hidden; background: transparent; cursor: default; font: inherit; color: inherit; }
-  .spot-btn.has { cursor: zoom-in; }
-  .spot-btn:focus-visible { outline: 3px solid var(--ube); outline-offset: 3px; }
-  .spot .spot-btn img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .spot-btn.has img { animation: spotIn .9s cubic-bezier(.2,.7,.2,1) both; transition: transform .4s ease; }
-  .spot-btn.has:hover img { transform: scale(1.05); }
-  .spot-empty { position: absolute; inset: 0; display: grid; place-content: center; gap: .25rem; text-align: center; padding: .5rem; border-radius: inherit; color: var(--ube); background: repeating-linear-gradient(45deg, #FFE6F0 0 .7rem, #FFF3F8 .7rem 1.4rem); }
-  .spot-empty b { font-size: 2rem; font-weight: 400; color: #D1668C; }
-  .spot-empty span { font-family: var(--display); font-size: 1.15rem; }
-  .spot-empty small { font-size: .8rem; opacity: .75; }
-  .spot-empty b { animation: bob 3s ease-in-out infinite alternate; }
   @keyframes spotIn { from { opacity: 0; transform: scale(1.12); } to { opacity: 1; transform: none; } }
   /* Photo viewer: div overlay (no <dialog>, so it also works on older iOS) */
   body.pv-lock { overflow: hidden; }
@@ -468,9 +437,6 @@
   .head { display: flex; align-items: center; justify-content: space-between; gap: .9rem; margin-bottom: .6rem; }
   .head h2.title { flex: 1; min-width: 0; margin: 0; text-align: left; }
   .cake-page h2.title::after { margin-inline: 0; background-position: left center; }
-  .head .spot { flex: none; width: clamp(4.25rem, min(24vw, 13svh), 8rem); margin: 0; padding: .25rem; border-width: 2px; border-radius: 1rem; }
-  .head .spot-empty span, .head .spot-empty small { display: none; }
-  .head .spot-empty b { font-size: 1.6rem; }
   @media (max-height: 30rem) { .head .spot { display: none; } }
 
   /* Scroll cue */
@@ -488,11 +454,60 @@
   @media (max-height: 44rem) { body { line-height: 1.5; } .event .actions .btn, .nav .btn { min-height: 2.75rem; } }
   @media (max-height: 30rem) { .welcome h1 { font-size: clamp(2.6rem, 16svh, 4rem); } .sky { height: 7.5rem; } }
   @media (min-width: 40rem) and (max-height: 30rem) { .page-inner { max-width: 48rem; } }
+  /* ===== Photos and polish (photos-ui) ===== */
+  :root { --r-card: 1.25rem; --shadow-soft: 0 .5rem 1.5rem rgba(94,37,64,.14), 0 .1rem .3rem rgba(94,37,64,.08); --sp: 1rem; }
+  .page-inner > * + * { margin-top: .15rem; }
+  .page-inner { gap: .1rem; padding-block: .25rem; }
+  .page { padding-bottom: calc(clamp(.9rem, 3svh, 2.5rem) + 3.5rem); }
+  .note, .ln { line-height: 1.55; }
+  h2.title { margin-bottom: .75rem; }
+  .sub { margin-top: 1.5rem; }
+
+  /* Cards: soft, rounded, gentle shadow */
+  .event, .scratch, .timeline, .preview, .wall li, .thank-card { border-radius: var(--r-card); }
+  .event { border-left: 0; padding: 1rem 1.1rem; background: rgba(255,255,255,.78); box-shadow: var(--shadow-soft); }
+  .preview { border-left: 0; background: rgba(255,255,255,.8); padding: .8rem 1rem; box-shadow: var(--shadow-soft); }
+  .scratch { border-radius: var(--r-card); box-shadow: var(--shadow-soft); }
+  .timeline { border-left: 0; margin-left: 0; padding: 1rem 1rem .4rem 1.6rem; background: rgba(255,255,255,.78); box-shadow: var(--shadow-soft); }
+  .timeline li { padding-bottom: .9rem; }
+  .timeline li::before { left: -1.15rem; }
+  input[type=text], textarea { border-radius: 1rem; min-height: 2.75rem; padding: .7rem 1rem; border-color: var(--ube); background: #fff; }
+  input[type=text]:focus-visible, textarea:focus-visible { outline: 3px solid var(--mango); outline-offset: 2px; }
+  .btn { box-shadow: 0 .2rem .6rem rgba(94,37,64,.15); min-height: 2.75rem; transition: transform .15s ease, background-color .15s ease, box-shadow .15s ease; }
+  .btn.ghost, .btn.light { box-shadow: none; }
+  .nav { border-radius: 1.25rem 1.25rem 0 0; box-shadow: 0 -.3rem 1.2rem rgba(94,37,64,.22); }
+
+  /* Photo frames */
+  .frame { position: relative; margin: 0 auto 1rem; width: min(72vw, 15rem); animation: floaty 7s ease-in-out infinite alternate; }
+  .frame-btn { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; border-radius: inherit; position: relative; }
+  .frame-btn:focus-visible, .gal-btn:focus-visible { outline: 3px solid var(--ube-deep); outline-offset: 3px; }
+  .frame img { display: block; width: 100%; height: auto; object-fit: cover; }
+  .frame .sparkle { position: absolute; right: -.5rem; top: -.5rem; width: 1.5rem; height: 1.5rem; background: var(--gold); pointer-events: none;
+    clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); animation: twinkle 2.8s ease-in-out infinite alternate; }
+  @keyframes floaty { from { transform: translateY(0); } to { transform: translateY(-5px); } }
+  .frame.hero { width: clamp(7.5rem, min(44vw, 25svh), 12.5rem); margin-bottom: .6rem; translate: calc(var(--px, 0) * 10px) calc(var(--py, 0) * 8px); transition: translate .3s ease-out; }
+  .frame.arch .frame-btn { border-radius: 999px 999px 1.5rem 1.5rem; overflow: hidden; border: 5px solid #fff; box-shadow: 0 .6rem 1.6rem rgba(94,37,64,.25), 0 0 0 4px var(--mango); }
+  .frame.arch img { aspect-ratio: 4 / 5; object-position: 50% 30%; }
+  .frame.hero img { aspect-ratio: 5 / 6; object-position: 50% 35%; }
+  .frame.ribbon::after { content: ""; position: absolute; left: 50%; bottom: -.55rem; width: 4.2rem; height: 1.3rem; translate: -50% 0; border-radius: .35rem;
+    background: linear-gradient(90deg, var(--pink), #F29AB8); box-shadow: 0 .2rem .4rem rgba(94,37,64,.2); pointer-events: none; }
+  .frame.polaroid .frame-btn { background: #fff; padding: .6rem .6rem 2.4rem; border-radius: .6rem; box-shadow: var(--shadow-soft); rotate: -2deg; }
+  .frame.polaroid.alt .frame-btn { rotate: 2deg; }
+  .frame.polaroid img { aspect-ratio: 1 / 1; border-radius: .3rem; object-position: 50% 35%; }
+  .frame.polaroid .frame-btn::after { content: ""; position: absolute; left: 50%; top: -.7rem; width: 4rem; height: 1.3rem; translate: -50% 0; background: rgba(251,224,176,.85); rotate: 3deg; }
+  .frame.scallop .frame-btn { padding: .7rem; border-radius: 1.4rem; background: var(--white);
+    background-image: radial-gradient(circle at 50% 0, var(--pink) .55rem, transparent .6rem); background-size: 1.4rem 1.4rem; background-repeat: repeat-x; box-shadow: var(--shadow-soft); border: 3px solid var(--pink); }
+  .frame.scallop img { aspect-ratio: 4 / 3; border-radius: 1rem; margin-top: .3rem; }
+  .gallery { display: flex; gap: .75rem; overflow-x: auto; scroll-snap-type: x mandatory; padding: .3rem .1rem 1rem; -webkit-overflow-scrolling: touch; touch-action: pan-x pan-y; }
+  .gal-btn { flex: none; width: 7.5rem; height: 9rem; padding: 0; border: 3px solid #fff; border-radius: 1.1rem; overflow: hidden; background: var(--white); cursor: zoom-in; scroll-snap-align: start; box-shadow: var(--shadow-soft); transition: transform .2s ease; }
+  .gal-btn:nth-child(even) { rotate: 1.5deg; } .gal-btn:nth-child(odd) { rotate: -1.5deg; }
+  .gal-btn:hover { transform: translateY(-3px); }
+  .gal-btn img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .gallery { overscroll-behavior-x: contain; }
   @media (prefers-reduced-motion: reduce) {
+    .frame, .frame .sparkle, .gal-btn img { animation: none !important; transition: none !important; }
     .cue .chev, .cue.on, .next-guide.on, .next-guide.on span { animation: none; }
     .cue, .cue-fade { transition: none; }
-    .spot { rotate: none; }
-    .spot-btn.has img, .spot-btn.has:hover img, .spot-empty b { animation: none; transition: none; transform: none; }
     .ambient { display: none; }
     .js .rv { opacity: 1; transform: none; transition: none; }
     .progress b { transition: none; }
@@ -500,7 +515,7 @@
     .balloon, .flame i, .nav .btn.nudge, .curtain.peek .half { animation: none !important; }
     .page.in .welcome .join, .welcome .join::before, .welcome .join::after { animation: none !important; }
     .page.in .page-inner > *, .page.in .photo img, .page.in .photo::after, .page.in .welcome h1, #stamp.show, .cake.out .smoke { animation: none; }
-    .welcome .photo, .welcome h1, .welcome .sky { translate: none; transition: none; }
+    .frame.hero, .welcome h1, .welcome .sky { translate: none; transition: none; }
     .curtain .half, .gate-card, .curtain.intro:not(.dragging) .half { transition: none; }
     .vine, .lf, .fw, .fl, .drift, .bob, .gl, .spk path, .gstar, .orb, .handle::before, .handle::after, .handle.wiggle, .crown .tw { animation: none !important; }
     .curtain.fade { transition: opacity .35s ease; }
@@ -591,6 +606,8 @@
     <div class="page-inner">
       <h2 class="title">How the day goes</h2>
       <ol class="timeline" id="timeline"></ol>
+      <h3 class="sub">Little Avree</h3>
+      <div class="gallery" id="gallery" role="group" aria-label="Photos of Avree. Swipe sideways."></div>
       <h3 class="sub">Gift ideas</h3>
       <p class="note" id="giftIntro" style="margin-bottom:.9rem"></p>
       <div class="events" id="giftOptions"></div>
@@ -615,14 +632,6 @@
             <label><input type="radio" name="going" value="no"><span>Sorry, we can't</span></label>
           </div>
         </fieldset>
-        <div id="guestsRow">
-          <span class="lbl" id="guestsLbl">How many people are coming, including you?</span>
-          <div class="stepper" role="group" aria-labelledby="guestsLbl">
-            <button class="step" id="minus" type="button" aria-label="One less person">&minus;</button>
-            <output id="guestsOut" aria-live="polite">1</output>
-            <button class="step" id="plus" type="button" aria-label="One more person">+</button>
-          </div>
-        </div>
         <div>
           <label for="msg">Message for Avree (optional)</label>
           <textarea id="msg" name="msg" rows="2"></textarea>
@@ -744,19 +753,16 @@ const CONFIG = {
     { time: "11:45 AM", text: "Avree's first birthday program and games" },
     { time: "12:30 PM", text: "Cake and thank-you moment" }
   ],
-  giftIntro: "Your presence is the best gift we could ask for. If you'd like to give something for Avree, here are two ways.",
+  giftIntro: "Your presence is the best gift. If you would like to give something, Avree would love learning toys, books and things to play with.",
   giftOptions: [
-    { title: "Gift", text: "Toys, books or clothes for Avree are always welcome. You can hand them to us at the party.", detail: "" },
-    // detail: the line guests see. qr: the QR image (images/gift-qr.png); it only shows if the file loads.
-    { title: "Monetary", text: "A monetary gift will go toward Avree's savings and future. You may give it in person or send it online.",
-      detail: "Scan with your banking app", qr: "images/gift-qr.png" }
+    { title: "Gift ideas", text: "Learning toys, picture books, puzzles, stacking blocks, and art and craft sets. Anything that helps Avree play and learn is lovely. You can hand it to us at the party.", detail: "" }
   ],
   rsvpNote: "Please reply by December 1, 2026 so we can prepare enough food and seats.",
-  // Your mobile number in international format, digits only. Example: 639171234567. Leave empty to hide "Send by text".
+  // Your mobile number in international format, numbers only. Example: 639171234567. Leave empty to hide "Send by text".
   rsvpPhone: "",
   // Your Messenger username (the part after m.me/). Example: jim.bermudez. Leave empty to hide the Messenger button.
   rsvpMessenger: "",
-  // Your Viber number in international format, digits only. Example: 639171234567. Leave empty to hide the Viber button.
+  // Your Viber number in international format, numbers only. Example: 639171234567. Leave empty to hide the Viber button.
   rsvpViber: "",
   // Paste the Google Apps Script /exec URL here to save replies to your Google Sheet (see FILL-IN.md). Leave empty to keep the old behaviour.
   SHEET_URL: "https://script.google.com/macros/s/AKfycbwIn-v72w4hRVQP1nPIeNsas8ebk5JqtRyreeYfZdBnn2bl-M1KpCj92I8EzjVh3w7h/exec"
@@ -834,41 +840,45 @@ $("#giftOptions").innerHTML = CONFIG.giftOptions.map(g => `
     <h3>${esc(g.title)}</h3>
     <p>${esc(g.text)}</p>
     ${g.detail ? `<p class="gift-detail">${esc(g.detail)}</p>` : ""}
-    ${g.copy ? `<div class="actions"><button class="btn ghost" type="button" data-copy="${esc(g.copy)}">Copy ${esc(g.copyLabel || "number")}</button></div>` : ""}
-    ${g.qr ? `<details class="fold" hidden><summary>Show the QR code</summary><img class="qr" data-src="${esc(g.qr)}" alt="QR code for the monetary gift. Scan it with your banking app." hidden></details>` : ""}
   </article>`).join("");
-document.querySelectorAll("img.qr").forEach(img => {
-  const probe = new Image();
-  probe.onload = () => { img.src = img.dataset.src; img.hidden = false; img.closest("details").hidden = false; };
-  probe.src = img.dataset.src;
-});
 
-/* ---------- Photo spots: images/avree-1.jpg to avree-8.jpg, one per page ---------- */
-const PHOTO_DIR = "images/", PHOTO_EXT = ".jpg";
-const spots = [];
-document.querySelectorAll(".page").forEach((pg, i) => {
-  const n = i + 1, label = "Avree photo " + n;
+/* ---------- Photos: images/avree-1.jpg to avree-10.jpg ---------- */
+const PHOTOS = [
+  { f: "avree-1.jpg", w: 1200, h: 800, alt: "Baby Avree smiling" },
+  { f: "avree-2.jpg", w: 1200, h: 800, alt: "Baby Avree smiling" },
+  { f: "avree-3.jpg", w: 1200, h: 800, alt: "Baby Avree smiling" },
+  { f: "avree-4.jpg", w: 1200, h: 1026, alt: "Baby Avree smiling" },
+  { f: "avree-5.jpg", w: 1200, h: 1039, alt: "Baby Avree smiling" },
+  { f: "avree-6.jpg", w: 1200, h: 1039, alt: "Baby Avree smiling" },
+  { f: "avree-7.jpg", w: 1200, h: 800, alt: "Baby Avree smiling" },
+  { f: "avree-8.jpg", w: 1200, h: 889, alt: "Baby Avree smiling" },
+  { f: "avree-9.jpg", w: 1080, h: 1200, alt: "Baby Avree with Mama and Papa" },
+  { f: "avree-10.jpg", w: 782, h: 1200, alt: "Baby Avree with Mama and Papa" }
+];
+const spots = [];   /* gallery buttons: the viewer list, in order */
+const photoImg = (i, lazy) => { const ph = PHOTOS[i]; return `<img src="images/${ph.f}" width="${ph.w}" height="${ph.h}" alt="${ph.alt}" decoding="async"${lazy ? ' loading="lazy"' : ""}>`; };
+/* One framed photo per page. frame: arch (welcome), polaroid, scallop, ribbon */
+const FRAMES = [
+  { page: "#pgWelcome", i: 4, frame: "arch hero", lazy: false },
+  { page: "#pgDate", i: 0, frame: "polaroid", lazy: true },
+  { page: "#pgProgram", i: 1, frame: "scallop", lazy: true },
+  { page: "#pgReply", i: 3, frame: "arch ribbon", lazy: true },
+  { page: "#pgRequest", i: 5, frame: "polaroid alt", lazy: true }
+];
+const pageBtns = [];
+FRAMES.forEach(fr => {
+  const inner = $(fr.page + " .page-inner");
   const fig = document.createElement("figure");
-  fig.className = "spot rv" + (n === 1 ? " photo" : "");
-  fig.innerHTML = `<button type="button" class="spot-btn" aria-label="${label}. Photo coming soon." disabled>
-      <span class="spot-empty" aria-hidden="true"><b>&#9825;</b><span>${label}</span><small>Photo coming soon</small></span>
-      <img alt="${label}" decoding="async" hidden>
-    </button>`;
-  const btn = fig.firstElementChild, img = btn.querySelector("img");
-  btn.dataset.n = n;
-  img.addEventListener("load", () => {
-    img.hidden = false; btn.disabled = false; btn.classList.add("has");
-    btn.querySelector(".spot-empty").hidden = true;
-    btn.setAttribute("aria-label", "View photo " + n + " larger");
-  });
-  img.addEventListener("error", () => { img.hidden = true; });
-  img.src = PHOTO_DIR + "avree-" + n + PHOTO_EXT;
-  btn.addEventListener("click", () => { if (btn.classList.contains("has")) openViewer(btn); });
-  spots.push(btn);
-  const inner = pg.querySelector(".page-inner"), h = inner.querySelector("h2.title");
-  if (n === 1) inner.insertBefore(fig, inner.firstChild);
-  else { const head = document.createElement("div"); head.className = "head"; h.before(head); head.append(h, fig); }
+  fig.className = "frame " + fr.frame + (fr.lazy ? " rv" : "");
+  fig.innerHTML = `<button type="button" class="frame-btn" aria-label="View this photo larger. Baby Avree smiling.">${photoImg(fr.i, fr.lazy)}</button><i class="sparkle" aria-hidden="true"></i>`;
+  const btn = fig.firstElementChild; btn.dataset.i = fr.i; pageBtns.push(btn);
+  if (fr.page === "#pgWelcome") inner.insertBefore(fig, inner.firstChild);
+  else inner.insertBefore(fig, inner.querySelector("h2.title").nextSibling);
 });
+$("#gallery").innerHTML = PHOTOS.map((ph, i) => `<button type="button" class="gal-btn" data-i="${i}" aria-label="View photo ${i + 1} of ${PHOTOS.length} larger">${photoImg(i, true)}</button>`).join("");
+$("#gallery").querySelectorAll(".gal-btn").forEach(b => spots.push(b));
+document.querySelectorAll(".frame-btn, .gal-btn").forEach(b => b.addEventListener("click", () => openViewer(spots[+b.dataset.i], b)));
+document.querySelectorAll(".frame img, .gal-btn img").forEach(img => img.addEventListener("error", () => { img.closest("figure, button").hidden = true; }));
 /* ---------- Photo viewer: full-screen, swipe, pinch/double-tap zoom, Back closes it ---------- */
 const pv = $("#viewer"), pvImg = $("#pvImg"), pvStage = $("#pvStage"), pvCap = $("#pvCap");
 const pvPrev = $("#pvPrev"), pvNext = $("#pvNext"), pvClose = $("#pvClose");
@@ -894,7 +904,7 @@ function pvRel(e) { const r = pvStage.getBoundingClientRect(); return { x: e.cli
 function pvShow(i) {
   pvIdx = i; z = { s: 1, x: 0, y: 0 }; pvApply();
   const b = pvList[i];
-  pvImg.classList.remove("ready"); pvImg.alt = "Avree photo " + b.dataset.n;
+  pvImg.classList.remove("ready"); pvImg.alt = b.querySelector("img").alt;
   const src = b.querySelector("img").currentSrc || b.querySelector("img").src;
   pvImg.onload = () => { pvImg.classList.add("ready"); };
   pvImg.src = src; /* the large image is only requested now, when the viewer opens */
@@ -904,11 +914,11 @@ function pvShow(i) {
   pvPrev.hidden = pvNext.hidden = pvList.length < 2;
 }
 function pvStep(d) { const j = pvIdx + d; if (j >= 0 && j < pvList.length) pvShow(j); }
-function openViewer(btn) {
+function openViewer(btn, from) {
   if (pvOpen) return;
-  pvList = spots.filter(b => b.classList.contains("has"));
+  pvList = spots;
   const i = pvList.indexOf(btn); if (i < 0) return;
-  pvFrom = btn; pvOpen = true;
+  pvFrom = from || btn; pvOpen = true;
   pvInert = [...document.body.children].filter(el => el !== pv && el.tagName !== "SCRIPT" && !el.inert);
   pvInert.forEach(el => { el.inert = true; el.setAttribute("aria-hidden", "true"); });
   document.body.classList.add("pv-lock");
@@ -1443,21 +1453,11 @@ document.addEventListener("click", (e) => {
 
 /* ---------- RSVP ---------- */
 const form = $("#rsvpForm"), status = $("#status");
-let guests = 1;
-function setGuests(n) {
-  guests = Math.min(20, Math.max(1, n));
-  $("#guestsOut").textContent = guests;
-  $("#minus").disabled = guests === 1;
-  $("#plus").disabled = guests === 20;
-  updatePreview();
-}
-$("#minus").addEventListener("click", () => { setGuests(guests - 1); buzz(8); });
-$("#plus").addEventListener("click", () => { setGuests(guests + 1); buzz(8); });
 const isGoing = () => form.elements.going.value === "yes";
 function composeMessage(name) {
   const when = fmtDate.format(start);
   let t = isGoing()
-    ? `Hi! This is ${name}. We will be at Avree's first birthday on ${when}. Number of guests: ${guests}.`
+    ? `Hi! This is ${name}. We will be at Avree's first birthday on ${when}.`
     : `Hi! This is ${name}. Sorry, we can't make it to Avree's first birthday on ${when}, but we are sending our love.`;
   const m = $("#msg").value.trim();
   if (m) t += ` Message: ${m}`;
@@ -1465,7 +1465,7 @@ function composeMessage(name) {
 }
 function updatePreview() { $("#preview").textContent = composeMessage($("#name").value.trim() || "(your name)"); }
 form.addEventListener("input", updatePreview);
-form.addEventListener("change", () => { $("#guestsRow").hidden = !isGoing(); updatePreview(); });
+form.addEventListener("change", updatePreview);
 function buildMessage() {
   const name = $("#name").value.trim();
   if (!name) { status.className = "status error"; status.textContent = "Please enter your name first."; $("#name").focus(); return null; }
@@ -1499,7 +1499,7 @@ async function sendVia(url, what) {
 }
 form.addEventListener("submit", (e) => {
   e.preventDefault();
-  if (CONFIG.SHEET_URL) { const t = buildMessage(); if (t) sheetSend({ kind: "rsvp", name: $("#name").value.trim(), answer: isGoing() ? "yes" : "no", guests: isGoing() ? guests : 0, note: $("#msg").value.trim(), hp: form.elements.hp_url.value }, status, $("#sendBtn"), () => { thank(); if (isGoing()) burst(innerWidth / 2, innerHeight / 2, 50); }); return; }
+  if (CONFIG.SHEET_URL) { const t = buildMessage(); if (t) sheetSend({ kind: "rsvp", name: $("#name").value.trim(), answer: isGoing() ? "yes" : "no", guests: "", note: $("#msg").value.trim(), hp: form.elements.hp_url.value }, status, $("#sendBtn"), () => { thank(); if (isGoing()) burst(innerWidth / 2, innerHeight / 2, 50); }); return; }
   if (!CONFIG.rsvpPhone) { const t = buildMessage(); if (t) copy(t); return; }
   const t = composeMessage($("#name").value.trim());
   sendVia(`sms:+${CONFIG.rsvpPhone}?&body=${encodeURIComponent(t)}`, "your messages app");
@@ -1530,7 +1530,7 @@ async function sheetSend(p, st, btn, ok) {
   if (good) { st.textContent = "Sent. Thank you!"; ok(); }
   else { st.className = "status error"; st.textContent = "We could not send that just now. Please tap the button to try again."; btn.textContent = "Try again"; setTimeout(() => { if (btn.textContent === "Try again") btn.textContent = label; }, 60000); }
 }
-setGuests(1);
+updatePreview();
 function thank() {
   const c = $("#thankCard");
   c.textContent = isGoing() ? `Thank you, ${$("#name").value.trim()}! We can't wait to celebrate with you.` : `Thank you, ${$("#name").value.trim()}. We'll miss you and feel your love.`;
