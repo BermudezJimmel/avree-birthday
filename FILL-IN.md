@@ -15,4 +15,4 @@ Edit the `CONFIG` block (`<script>` near the bottom of `index.html`).
 
 Plain HTML to edit by hand: `<noscript>` block (date, venue, deadline, contact line) and the `<meta>` tags in `<head>`. `og:url` and `og:image` already point to https://bermudezjimmel.github.io/avree-birthday/.
 
-Images: `images/og-image.png` is the link preview card (text "First Birthday"). `images/avree-1.jpg` to `avree-10.jpg` are the baby photos.
+Images: `images/og-image.png` is the link preview card (text "First Birthday"). `images/avree-1.jpg` to `avree-7.jpg` are the baby photos.

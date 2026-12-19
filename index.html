@@ -187,6 +187,11 @@
   .music.off { background: var(--ube-deep); color: #fff; }
   .parking { margin-top: .5rem; font-weight: 700; }
   .gift-detail { margin-top: .5rem; font-weight: 700; }
+  .qr-fold { margin-top: 1rem; border: 2px dashed var(--ube); border-radius: 1rem; padding: .7rem .9rem; background: var(--ube-mist); }
+  .qr-fold summary { cursor: pointer; font-weight: 700; color: var(--ube-deep); min-height: 44px; display: flex; align-items: center; }
+  .qr-fold p { margin: .4rem 0; line-height: 1.45; }
+  .qr-fold img { display: block; width: min(15rem, 100%); height: auto; margin: .6rem auto; padding: .6rem; background: #fff; border-radius: .8rem; }
+  .qr-fold .qr-note { text-align: center; font-size: .95rem; }
 
   /* Program */
   .timeline { list-style: none; padding: 0; border-left: 2px dotted var(--gold); margin-left: .5rem; }
@@ -611,6 +616,12 @@
       <h3 class="sub">Gift ideas</h3>
       <p class="note" id="giftIntro" style="margin-bottom:.9rem"></p>
       <div class="events" id="giftOptions"></div>
+      <details class="qr-fold" id="qrFold">
+        <summary>If you prefer to give money instead</summary>
+        <p>Totally optional. Your presence is the best gift.</p>
+        <img src="images/gift-qr.png" width="550" height="560" alt="QR code you can scan with your banking app" loading="lazy" decoding="async">
+        <p class="qr-note">Scan with your banking app.</p>
+      </details>
     </div>
   </section>
 
@@ -842,7 +853,7 @@ $("#giftOptions").innerHTML = CONFIG.giftOptions.map(g => `
     ${g.detail ? `<p class="gift-detail">${esc(g.detail)}</p>` : ""}
   </article>`).join("");
 
-/* ---------- Photos: images/avree-1.jpg to avree-10.jpg ---------- */
+/* ---------- Photos: images/avree-1.jpg to avree-7.jpg ---------- */
 const PHOTOS = [
   { f: "avree-1.jpg", w: 1200, h: 800, alt: "Baby Avree smiling" },
   { f: "avree-2.jpg", w: 1200, h: 800, alt: "Baby Avree smiling" },
@@ -850,10 +861,7 @@ const PHOTOS = [
   { f: "avree-4.jpg", w: 1200, h: 1026, alt: "Baby Avree smiling" },
   { f: "avree-5.jpg", w: 1200, h: 1039, alt: "Baby Avree smiling" },
   { f: "avree-6.jpg", w: 1200, h: 1039, alt: "Baby Avree smiling" },
-  { f: "avree-7.jpg", w: 1200, h: 800, alt: "Baby Avree smiling" },
-  { f: "avree-8.jpg", w: 1200, h: 889, alt: "Baby Avree smiling" },
-  { f: "avree-9.jpg", w: 1080, h: 1200, alt: "Baby Avree with Mama and Papa" },
-  { f: "avree-10.jpg", w: 782, h: 1200, alt: "Baby Avree with Mama and Papa" }
+  { f: "avree-7.jpg", w: 1200, h: 800, alt: "Baby Avree smiling" }
 ];
 const spots = [];   /* gallery buttons: the viewer list, in order */
 const photoImg = (i, lazy) => { const ph = PHOTOS[i]; return `<img src="images/${ph.f}" width="${ph.w}" height="${ph.h}" alt="${ph.alt}" decoding="async"${lazy ? ' loading="lazy"' : ""}>`; };
