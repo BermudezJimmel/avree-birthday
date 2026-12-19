@@ -532,7 +532,7 @@
     <p>You're invited to the first birthday of Avree Bermudez.</p>
     <p><strong>Saturday, January 16, 2027, 11:00 AM to 1:00 PM</strong></p>
     <p>Celebration: Jollibee Deparo Bagumbong Drive Thru, Deparo, Bagumbong, Caloocan City, Philippines. There is parking, but it is limited.</p>
-    <p>Please reply by December 1, 2026. Contact: your phone number here.</p>
+    <p>Please reply by December 31, 2026. Contact: your phone number here.</p>
     <p>With love, Jim &amp; Angela Bermudez</p>
     <p>Turn on JavaScript to see the full interactive invitation.</p>
   </div>
@@ -757,7 +757,7 @@ const CONFIG = {
   giftOptions: [
     { title: "Gift ideas", text: "Learning toys, picture books, puzzles, stacking blocks, and art and craft sets. Anything that helps Avree play and learn is lovely. You can hand it to us at the party.", detail: "" }
   ],
-  rsvpNote: "Please reply by December 1, 2026 so we can prepare enough food and seats.",
+  rsvpNote: "Please reply by December 31, 2026 so we can prepare enough food and seats.",
   // Your mobile number in international format, numbers only. Example: 639171234567. Leave empty to hide "Send by text".
   rsvpPhone: "",
   // Your Messenger username (the part after m.me/). Example: jim.bermudez. Leave empty to hide the Messenger button.
@@ -799,7 +799,7 @@ const sentences = (t) => t.split(/(?<=[.!?])\s+/);
 const lines = (el, t, bold) => { el.innerHTML = sentences(t).map(x => { let h = esc(x); (bold || []).forEach(b => { h = h.replace(esc(b), "<b>$&</b>"); }); return `<span class="ln">${h}</span>`; }).join(""); };
 lines($("#welcome"), CONFIG.welcome);
 lines($("#giftIntro"), CONFIG.giftIntro);
-lines($("#rsvpNote"), CONFIG.rsvpNote, ["December 1, 2026"]);
+lines($("#rsvpNote"), CONFIG.rsvpNote, ["December 31, 2026"]);
 $("#hosts").textContent = CONFIG.hosts;
 if (!CONFIG.rsvpPhone && !CONFIG.SHEET_URL) $("#sendBtn").hidden = true;
 if (CONFIG.SHEET_URL) $("#sendBtn").textContent = "Send my reply";
